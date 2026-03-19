@@ -1,0 +1,49 @@
+<div class="container mt-4">
+  <div class="card" style="background-color: #1a1a1a; border: 2px solid #00bc8c;">
+    <div class="card-header bg-success text-white">
+      <h3>Supplier List</h3>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label text-white">
+          Search:
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchTerm"
+            placeholder="Search by name, contact, or location" />
+        </label>
+      </div>
+
+      <table class="table table-dark">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Contact</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of filteredSuppliers; track s.id) {
+            <tr>
+              <td>{{ s.id }}</td>
+              <td>{{ s.supplierName }}</td>
+              <td>{{ s.location }}</td>
+              <td>{{ s.contactPerson }}</td>
+              <td class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-success" (click)="viewSupplierDetails(s.id)">
+                  View
+                </button>
+                <button type="button" class="btn btn-sm btn-primary" (click)="editSupplier(s.id)">
+                  Edit
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
